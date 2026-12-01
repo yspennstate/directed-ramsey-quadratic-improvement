@@ -1,0 +1,53 @@
+{
+  "arithmetic": {
+    "contradictions": {
+      "F4_order15": {
+        "available": 48,
+        "required": 52
+      },
+      "F5_order22_degree7": {
+        "available": 112,
+        "required": 115
+      },
+      "F5_order23": {
+        "available": 112,
+        "required": 124
+      },
+      "F5_order21_type42_edges": {
+        "available": 73,
+        "required": 74
+      },
+      "F5_order21_type33_edges": {
+        "available": 73,
+        "required": 74
+      },
+      "F6_order32_degree10": {
+        "available": 210,
+        "required": 212
+      },
+      "F6_order32_all_degree9": {
+        "available": 198,
+        "required": 229
+      },
+      "F6_order31_type53": {
+        "available": 44,
+        "required": 48
+      },
+      "F6_order31_type44": {
+        "available": 44,
+        "required": 48
+      },
+      "F7_order44": {
+        "available": 372,
+        "required": 380
+      }
+    },
+    "induction_parameters_checked": 99993,
+    "all_parameter_proof": "p(8)=15; p(a+1)-p(a)=2a-6>0 for a>=8",
+    "prior_508_bound_crossing_offset_above_2pow508": 353,
+    "crossing_certified_by_rational_log_intervals": true
+  },
+  "elapsed_seconds": 0.18533710000338033,
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "PASS": true
+}

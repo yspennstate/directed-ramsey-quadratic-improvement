@@ -1,0 +1,328 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,microtype,placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\TT}{\operatorname{TT}}
+
+\title[Uniform quadratic bound for directed Ramsey numbers]{A uniform quadratic improvement for directed Ramsey numbers}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{05C55, 05C20, 05D10}
+\keywords{directed Ramsey number, oriented graphs, transitive tournament, independent set, Erd\H{o}s--Rado number}
+
+\begin{document}
+
+\begin{abstract}
+Let $k(a, b)$ denote the least integer $n$ such that every oriented graph on $n$ vertices contains either an independent set of size $a$ or a transitive tournament on $b$ vertices. We prove that $k(a, 3) \le a^2 - a + 2$ for every integer $a \ge 6$, answering Remark~14 of Orden (2026) and tightening the explicit estimate $a^2 - a + 3$ of Ihringer, Rajendraprasad, and Weinert (2021) throughout the finite range where quadratic upper bounds beat their asymptotic estimate. While the case $a = 6$ ($k(6, 3) \le 32$) is due to Orden, we establish a degree-constrained cut inequality that forces minimum degree at least $9$ on 31-vertex graphs in $\mathcal{F}_6$, prove $k(7, 3) \le 44$, and carry out an elementary induction for all $a \ge 8$. The sole finite computational input—regularity of 14-vertex graphs in $\mathcal{F}_4$—is reproduced by exhaustive enumeration and verified with two Boolean satisfiability solvers and a checked unsatisfiability certificate.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+An \emph{oriented graph} is a directed graph with no loops and at most one arc between any two distinct vertices. An \emph{independent set} contains no pair of adjacent vertices, and a \emph{transitive tournament} $\TT_b$ on $b$ vertices admits a linear ordering in which every arc points forward. For integers $a, b \ge 1$, let $k(a, b)$ be the least order $n$ forcing either an independent set of size $a$ or a transitive tournament $\TT_b$ in every oriented graph on $n$ vertices. (Allowing opposite pairs of arcs in simple directed graphs while asking for a subgraph $\TT_b$ defines the same number, because deleting one arc from each opposite pair preserves independence without creating new transitive tournaments.) Write $\calF_a$ for the hereditary class of oriented graphs having independence number $\alpha(D) < a$ and no transitive triangle $\TT_3$.
+
+Erd\H{o}s and Rado~\cite{ER1967} initiated the study of $k(a, b)$ (Erd\H{o}s Problem~112~\cite{Bloom2026}) and proved $k(a, b) \le (2^{b - 1}(a - 1)^b + a - 2) / (2 a - 3)$. Larson and Mitchell~\cite{LM1997} sharpened the $b = 3$ case to $k(a, 3) \le a^2$. Ihringer, Rajendraprasad, and Weinert~\cite{IRW2021} subsequently proved the explicit quadratic bound $k(a, 3) \le a^2 - a + 3$, determined the exact values $k(4, 3) = 15$ and $k(5, 3) = 23$, and established the true asymptotic order $k(a, 3) = \Theta(a^2 / \log a)$ (explicitly, $k(a, 3) \le 508 a^2 / \log_2 a$ for $a \ge 2$). Note that $508 a^2 / \log_2 a \ge a^2 > a^2 - a + 2$ for every $6 \le a \le 2^{508}$, so quadratic improvements tighten explicit upper bounds across all feasible finite parameters without altering the asymptotic order of~\cite{IRW2021}.
+
+Recently, Orden~\cite{Orden2026} proved $30 \le k(6, 3) \le 32$, established that every 14-vertex graph in $\calF_4$ is $6$-regular (\cite[Lemma~8]{Orden2026}), and asked in~\cite[Remark~14]{Orden2026} whether the improved quadratic estimate $k(a, 3) \le a^2 - a + 2$ holds for all $a \ge 6$. Orden~\cite{OrdenSmall2026} also exhibited a 38-vertex graph in $\calF_7$, giving $k(7, 3) \ge 39$. However, the cut inequalities used at $a = 6$ leave zero margin at order 31 for type-$(4, 4)$ vertices and therefore do not directly yield $k(7, 3) \le 44$ or close the induction. Here we prove a refined cut inequality under an internal maximum-degree hypothesis that resolves the 31-vertex obstruction and establishes $k(a, 3) \le a^2 - a + 2$ for all $a \ge 6$.
+
+\begin{theorem}[Uniform quadratic upper bound for $k(a, 3)$]\label{thm:main}
+For every integer $a \ge 6$,
+\begin{equation}\label{eq:main}
+k(a, 3) \le a^2 - a + 2.
+\end{equation}
+In particular, $39 \le k(7, 3) \le 44$, $k(8, 3) \le 58$, and $k(9, 3) \le 74$.
+\end{theorem}
+
+Intuitively, why does a single two-arc improvement in a cut lemma yield the entire infinite family $a \ge 6$? To improve $k(a, 3)$ from $a^2 - a + 3$ to $a^2 - a + 2$ by induction for $a \ge 8$, the degree-sum contradiction on the nonneighborhood $X = I(v)$ of a vertex $v$ requires both $k(a - 1, 3) \le (a - 1)^2 - (a - 1) + 2$ and $k(a - 2, 3) \le (a - 2)^2 - (a - 2) + 2$, leaving a positive induction margin $p(a) = a^2 - 7 a + 7 \ge 15$ for all $a \ge 8$. The sole bottleneck between Orden's base case $k(6, 3) \le 32$ and the induction starting at $a = 8$ is proving $k(7, 3) \le 44$, which reduces to ruling out a degree-$8$ vertex in a 31-vertex graph $D \in \calF_6$. At a type-$(4, 4)$ vertex, the 22 nonneighbors induce an $8$-regular graph in $\calF_5$, leaving capacity for at most $22 \cdot 2 = 44$ external cut arcs; standard independent-set counting forces only $22 + 22 = 44$, tying the capacity exactly. Lemma~\ref{lem:strongcut} observes that if three vertices of $X$ have no neighbor in a size-$(a - 2)$ independent set $A$, they form a cyclic triangle whose vertices must each send an arc into every size-$2$ private-neighbor class, contradicting $\Delta_{\mathrm{tot}}(D[X]) \le 2 a - 4$ unless at least two extra arcs cross the cut—raising the lower bound from $44$ to $48 > 44$ (Figure~\ref{fig:margins}).
+
+Figure~\ref{fig:bounds} compares Theorem~\ref{thm:main} with prior explicit bounds and verified lower-bound witnesses, and Table~\ref{tab:notation} summarizes the notation.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of notation (degrees denote total degrees unless directed).}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.26\textwidth}p{.68\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$k(a, b), \calF_a, \TT_b$ & Directed Ramsey number, $\alpha(D) < a$ $\TT_3$-free class, and transitive $b$-tournament \\
+$N^+(v), N^-(v), I(v)$ & Out-neighborhood, in-neighborhood, and nonneighbors of $v$ (excluding $v$) \\
+$d^+(v), d^-(v), d_D(v)$ & Out-degree, in-degree, and total degree $d^+(v) + d^-(v)$ \\
+$(r, s), \Delta_{\mathrm{tot}}(D)$ & Vertex degree type $(d^+(v), d^-(v))$ and maximum total degree \\
+$e(X), e(A, X)$ & Arcs inside $X$ and arcs between disjoint sets $A, X$ (either direction) \\
+$Z, P_u, P, Q$ & Partition of $X$ by number of neighbors in $A$: $0$, unique $u$, $\bigcup_u P_u$, and $\ge 2$ \\
+$B_8, Z_{14}, Z_{22}$ & Lower-bound witnesses on $8, 14, 22$ vertices in $\calF_3, \calF_4, \calF_5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_directed_ramsey_bounds_comparison.pdf}
+\caption{Exact values ($a \le 5$), verified lower bounds ($a \ge 6$), and explicit quadratic upper bounds for $k(a, 3)$ across $2 \le a \le 14$, comparing Larson--Mitchell~\cite{LM1997}, Ihringer--Rajendraprasad--Weinert~\cite{IRW2021}, Orden ($a = 6$)~\cite{Orden2026}, and Theorem~\ref{thm:main} ($a \ge 6$). Panel~(b) magnifies the one-unit quadratic improvement.}
+\label{fig:bounds}
+\end{figure}
+
+\section{Neighborhoods and the degree-constrained cut lemma}\label{sec:cuts}
+
+\begin{lemma}[Local degree bounds]\label{lem:local}
+Let $D \in \calF_a$ have order $n$. For every vertex $v \in V(D)$, both $N^+(v)$ and $N^-(v)$ are independent, $d^+(v), d^-(v) \le a - 1$, and $D[I(v)] \in \calF_{a - 1}$. Consequently, if $k(a - 1, 3) \le U$, then
+\[
+n - U \le d_D(v) \le 2 a - 2.
+\]
+\end{lemma}
+
+\begin{proof}
+An arc inside $N^+(v)$ or $N^-(v)$ forms a $\TT_3$ with $v$, so both sets are independent of size at most $a - 1$. An independent $(a - 1)$-set in $I(v)$ together with $v$ forms an independent $a$-set, so $D[I(v)] \in \calF_{a - 1}$. Thus $|I(v)| \le U - 1$, giving $d_D(v) = n - 1 - |I(v)| \ge n - U$.
+\end{proof}
+
+In particular, every $4$-vertex tournament contains a vertex of out-degree at least $2$ and hence a $\TT_3$ (while the cyclic triangle $C_3$ lies in $\calF_2$), so $k(2, 3) = 4$. Lemma~\ref{lem:local} gives $k(3, 3) \le 9$, and the circulant $B_8$ on $\mathbb{Z}_8$ with connection set $\{1, -2\}$ shows $k(3, 3) = 9$.
+
+\begin{lemma}[Standard cut bounds]\label{lem:cuts}
+Let $D \in \calF_a$, let $A \subseteq V(D)$ be an independent set, and let $X \subseteq V(D) \setminus A$. Then
+\begin{align}
+|A| = a - 1 &: \quad e(A, X) \ge 2(|X| - a + 1), \label{eq:maxcut} \\
+|A| = a - 2 &: \quad e(A, X) \ge |X| - 3, \label{eq:coarse2} \\
+|A| = a - 3 &: \quad e(A, X) \ge |X| - 8. \label{eq:coarse3}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+If $|A| = a - 1$, every $x \in X$ has a neighbor in $A$. For each $u \in A$, let $P_u \subseteq X$ be the vertices whose unique neighbor in $A$ is $u$; in each direction ($N^+(u)$ or $N^-(u)$), two vertices of $P_u$ are independent and with $A \setminus \{u\}$ would form an independent $a$-set, so $|P_u| \le 2$. Every vertex outside $\bigcup_u P_u$ sends at least two arcs to $A$, giving $e(A, X) \ge 2|X| - \sum_u |P_u| \ge 2(|X| - a + 1)$. For $|A| = a - 2$ or $a - 3$, the set $Z \subseteq X$ of vertices with no neighbor in $A$ lies in $\calF_2$ or $\calF_3$, so $|Z| \le 3$ or $|Z| \le 8$, respectively.
+\end{proof}
+
+\begin{lemma}[Degree-constrained cut bound]\label{lem:strongcut}
+Let $a \ge 3$, $D \in \calF_a$, $A \subseteq V(D)$ be an independent set of size $a - 2$, and $X \subseteq V(D) \setminus A$. Then
+\begin{equation}\label{eq:strongcut}
+e(A, X) \ge 2|X| - 4 a + 2.
+\end{equation}
+Moreover, if $\Delta_{\mathrm{tot}}(D[X]) \le 2 a - 4$, then
+\begin{equation}\label{eq:refinedcut}
+e(A, X) \ge 2|X| - 4 a + 4.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Partition $X$ into $Z$ (no neighbor in $A$), $P = \bigcup_{u \in A} P_u$ (unique neighbor $u \in A$), and $Q = X \setminus (Z \cup P)$ (at least two neighbors in $A$). Then $Z \in \calF_2$, so $|Z| \le 3$. Partition each $P_u$ into its two direction classes $P_u \cap N^+(u)$ and $P_u \cap N^-(u)$. Each direction class is independent (as a subset of $N^\pm(u)$) and has size at most $2$: three vertices in one class together with $A \setminus \{u\}$ (of size $a - 3$) would form an independent $a$-set. Across all $h = 2(a - 2) = 2 a - 4$ direction classes we have $|P| \le 2 h = 4 a - 8$, so
+\[
+e(A, X) \ge |P| + 2|Q| = 2|X| - 2|Z| - |P| \ge 2|X| - 6 - (4 a - 8) = 2|X| - 4 a + 2,
+\]
+proving~\eqref{eq:strongcut}.
+
+To prove~\eqref{eq:refinedcut}, it suffices to show $2|Z| + |P| \le 4 a - 4$. If $|Z| \le 2$, then $2|Z| + |P| \le 4 + (4 a - 8) = 4 a - 4$ immediately. Suppose $|Z| = 3$. Since $Z \in \calF_2$, $D[Z]$ is a cyclic triangle, so each $z \in Z$ already has two neighbors in $Z$. Let $c$ be the number of direction classes of size $2$ among the $h = 2 a - 4$ classes in $P$. Fix $z \in Z$. For every size-$2$ class $C \subseteq P_u$, $z$ must be adjacent to at least one vertex of $C$; otherwise $C \cup \{z\} \cup (A \setminus \{u\})$ would be an independent set of size $2 + 1 + (a - 3) = a$, because neither $z$ nor $C$ meets $A \setminus \{u\}$. Since $Z \setminus \{z\}$ and all $c$ size-$2$ classes are pairwise disjoint subsets of $X$, we obtain
+\[
+2 + c \le d_{D[X]}(z) \le 2 a - 4,
+\]
+forcing $c \le 2 a - 6$. Therefore $|P| \le h + c \le (2 a - 4) + (2 a - 6) = 4 a - 10$, and hence $2|Z| + |P| \le 6 + 4 a - 10 = 4 a - 4$, proving~\eqref{eq:refinedcut}.
+\end{proof}
+
+The degree cap in~\eqref{eq:refinedcut} is necessary: in $B_8$ ($a = 3$, $\Delta_{\mathrm{tot}} = 4$), taking $A = \{0\}$ and $X = V(B_8) \setminus \{0\}$ gives $\Delta_{\mathrm{tot}}(B_8[X]) = 4 > 2 a - 4 = 2$ and $e(A, X) = 4 < 2(7) - 12 + 4 = 6$.
+
+\section{Finite base regularity and proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Our proof uses one finite regularity lemma first established by Orden~\cite[Lemma~8]{Orden2026}, which we reproduce and verify by exhaustive search and an independently checked Boolean satisfiability (SAT) deletion reverse-unit-propagation (DRUP) proof in Appendix~\ref{app:finite}.
+
+\begin{lemma}[14-vertex regularity~\cite{Orden2026}]\label{lem:14}
+Every oriented graph $D \in \calF_4$ on $14$ vertices is $6$-regular (and therefore has $42$ arcs).
+\end{lemma}
+
+For self-containedness, we briefly record the consequences at orders $15, 21, 22, 23, 32$ (reproducing the upper bounds of~\cite{IRW2021,Orden2026}) before proving the new results for $a \ge 7$.
+
+\begin{proposition}[Small-order bases~\cite{IRW2021,Orden2026}]\label{prop:bases}
+We have $k(4, 3) = 15$, $k(5, 3) = 23$, and $k(6, 3) \le 32$. Moreover, every $22$-vertex graph in $\calF_5$ is $8$-regular, and every $21$-vertex graph in $\calF_5$ has at least $74$ arcs.
+\end{proposition}
+
+\begin{proof}
+If $D \in \calF_4$ has $15$ vertices, Lemma~\ref{lem:local} forces every vertex to have type $(3, 3)$ and $X = I(v) \in \calF_3$ to have $8$ vertices, all of internal degree $4$ ($e(X) = 16$); applying~\eqref{eq:maxcut} to $N^+(v)$ and $N^-(v)$ gives $48 = 8 \cdot 6 \ge 32 + 10 + 10 = 52$, a contradiction, so $k(4, 3) \le 15$ (matched by $Z_{14}$ of~\cite{IRW2021}).
+
+If $D \in \calF_5$ has $22$ vertices, Lemma~\ref{lem:local} gives degrees $7$ or $8$. A degree-$7$ vertex $v$ has type $(4, 3)$ (up to arc reversal) and $|I(v)| = 14$, so $e(I(v)) = 42$ by Lemma~\ref{lem:14}; then~\eqref{eq:maxcut} and~\eqref{eq:coarse2} give $14 \cdot 8 \ge 84 + 20 + 11 = 115$, impossible. Thus every $22$-vertex graph in $\calF_5$ is $8$-regular. A $23$-vertex graph in $\calF_5$ would have all types $(4, 4)$ and $|I(v)| = 14$, giving $14 \cdot 8 \ge 84 + 20 + 20 = 124$, so $k(5, 3) \le 23$ (matched by $Z_{22}$ of~\cite{IRW2021}).
+
+For $D \in \calF_5$ on $21$ vertices, degrees lie in $\{6, 7, 8\}$. If $\delta_{\mathrm{tot}}(D) \ge 7$, then $e(D) \ge \lceil 21 \cdot 7 / 2 \rceil = 74$. If some $v$ has $d_D(v) = 6$, then $X = I(v)$ has $14$ vertices and $42$ arcs by Lemma~\ref{lem:14}. If $v$ has type $(4, 2)$ (up to reversal),~\eqref{eq:maxcut} and~\eqref{eq:coarse3} give at least $42 + 6 + 20 + 6 = 74$ arcs. If $v$ has type $(3, 3)$, then $\Delta_{\mathrm{tot}}(D[X]) = 6 = 2(5) - 4$, so~\eqref{eq:refinedcut} yields at least $12$ arcs from each side to $X$; furthermore, at least $2$ arcs connect $N^+(v)$ and $N^-(v)$ (otherwise deleting one endpoint of the at most one arc leaves an independent $5$-set among the $6$ neighbors), totaling at least $42 + 6 + 12 + 12 + 2 = 74$ arcs.
+
+Finally, if $D \in \calF_6$ has $32$ vertices, degrees are $9$ or $10$. A vertex of degree $10$ has type $(5, 5)$ and $|I(v)| = 21$, giving $21 \cdot 10 \ge 2(74) + 32 + 32 = 212$ via~\eqref{eq:maxcut}. Otherwise $D$ is $9$-regular, every vertex has type $(5, 4)$ up to reversal, and $|I(v)| = 22$ is $8$-regular ($e = 88$), giving $22 \cdot 9 \ge 176 + 34 + 19 = 229$ via~\eqref{eq:maxcut} and~\eqref{eq:coarse2}. Hence $k(6, 3) \le 32$.
+\end{proof}
+
+We now prove the new 31-vertex minimum-degree lemma, the bound $k(7, 3) \le 44$, and the induction for all $a \ge 8$.
+
+\begin{lemma}[Minimum degree of 31-vertex graphs in $\calF_6$]\label{lem:no8}
+Every oriented graph $D \in \calF_6$ on $31$ vertices has minimum total degree at least $9$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:local} and $k(5, 3) = 23$, every vertex of $D$ has degree in $\{8, 9, 10\}$. Suppose $d_D(v) = 8$. Then $X = I(v) \in \calF_5$ has $22$ vertices and is $8$-regular by Proposition~\ref{prop:bases}. Because every $x \in X$ has degree at most $10$ in $D$ and degree $8$ inside $X$, at most $2$ arcs leave $x$ toward $N^+(v) \cup N^-(v)$, yielding
+\[
+e(X, N^+(v)) + e(X, N^-(v)) \le 22 \cdot 2 = 44.
+\]
+Up to arc reversal, $v$ has type $(5, 3)$ or $(4, 4)$. For type $(5, 3)$, \eqref{eq:maxcut} and~\eqref{eq:coarse3} force at least $2(22 - 5) + (22 - 8) = 34 + 14 = 48 > 44$ cut arcs. For type $(4, 4)$, we have $\Delta_{\mathrm{tot}}(D[X]) = 8 = 2(6) - 4$, so Lemma~\ref{lem:strongcut}~\eqref{eq:refinedcut} applies to both $N^+(v)$ and $N^-(v)$, forcing at least $2(22) - 4(6) + 4 = 24$ arcs from each side, hence $24 + 24 = 48 > 44$ cut arcs. Both cases yield a contradiction.
+\end{proof}
+
+\begin{proposition}[New upper bound for $a = 7$]\label{prop:44}
+We have $k(7, 3) \le 44$.
+\end{proposition}
+
+\begin{proof}
+Suppose $D \in \calF_7$ has $44$ vertices. By Lemma~\ref{lem:local} and $k(6, 3) \le 32$, every vertex has degree $44 - 32 = 12$ and therefore type $(6, 6)$. Fix $v \in V(D)$; then $X = I(v) \in \calF_6$ has $31$ vertices and minimum internal degree at least $9$ by Lemma~\ref{lem:no8}, so $e(X) \ge \lceil 31 \cdot 9 / 2 \rceil = 140$. By~\eqref{eq:maxcut}, each of $N^+(v)$ and $N^-(v)$ sends at least $2(31 - 6) = 50$ arcs to $X$. Summing total degrees over $X$ yields
+\[
+372 = 31 \cdot 12 = \sum_{x \in X} d_D(x) = 2 e(X) + e(X, N^+(v)) + e(X, N^-(v)) \ge 280 + 50 + 50 = 380,
+\]
+a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The base cases $a = 6$ and $a = 7$ are Propositions~\ref{prop:bases} and~\ref{prop:44} (and the 38-vertex bicirculant of~\cite{OrdenSmall2026} gives $k(7, 3) \ge 39$). Now assume $a \ge 8$ and that~\eqref{eq:main} holds for $a - 1$ and $a - 2$. Suppose $D \in \calF_a$ has order $n = a^2 - a + 2$. By Lemma~\ref{lem:local}, every vertex satisfies
+\[
+2 a - 2 = n - \bigl((a - 1)^2 - (a - 1) + 2\bigr) \le d_D(v) \le 2 a - 2,
+\]
+so every vertex has type $(a - 1, a - 1)$. Fix $v$ and put $X = I(v) \in \calF_{a - 1}$, of order $m = n - 1 - (2 a - 2) = a^2 - 3 a + 3$. Applying Lemma~\ref{lem:local} inside $D[X]$ with the induction hypothesis for $a - 2$ shows that every $x \in X$ has internal degree at least
+\[
+m - \bigl((a - 2)^2 - (a - 2) + 2\bigr) = 2 a - 5.
+\]
+Applying~\eqref{eq:maxcut} to $N^+(v)$ and $N^-(v)$ and summing $d_D(x) = 2 a - 2$ over $x \in X$ gives
+\[
+(2 a - 2) m \ge (2 a - 5) m + 4(m - a + 1),
+\]
+which rearranges to $m \le 4 a - 4$. However, $p(a) := m - (4 a - 4) = a^2 - 7 a + 7$ satisfies $p(8) = 15 > 0$ and $p(a + 1) - p(a) = 2 a - 6 > 0$ for all $a \ge 8$, a contradiction.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_strengthened_cut_margin_and_induction.pdf}
+\caption{Exact proof margins. (a) Two-arc gain of~\eqref{eq:refinedcut} over~\eqref{eq:strongcut} under $\Delta_{\mathrm{tot}}(D[X]) \le 2 a - 4$. (b) Resolution of the 31-vertex type-$(4, 4)$ bottleneck in Lemma~\ref{lem:no8} ($48 > 44$ versus $44 \le 44$). (c) Contradiction margins at $a = 6, 7$ and induction polynomial $p(a) = a^2 - 7 a + 7$ for $a \ge 8$.}
+\label{fig:margins}
+\end{figure}
+
+\section{Lower-bound witnesses, computational checks, and open questions}\label{sec:witnesses}
+
+For completeness, our companion verification scripts independently check the prior lower-bound witnesses $B_8$, $Z_{14}$, $Z_{22}$~\cite{IRW2021}, the 38-vertex bicirculant of~\cite{OrdenSmall2026} on $\mathbb{Z}_{19} \times \{0, 1\}$ with connection sets $S_{00} = \{5, 6, 16, 17\}$, $S_{01} = \{16, 17\}$, $S_{10} = \{5, 6\}$, and $S_{11} = \{10, 11, 16, 17\}$ (confirming $12$-regularity, $\alpha = 6$, and zero transitive triangles, hence $k(7, 3) \ge 39$), and the 46- and 60-vertex witnesses of~\cite{OrdenSmall2026,PriorSearch2026}. Note that cyclic searches on $\mathbb{Z}_n$ miss the 38-vertex bicirculant (no cyclic $\calF_7$ witness exists on $37$--$44$ vertices). Figure~\ref{fig:audit} summarizes the 38-vertex witness structure and the 14-vertex regularity verification counts.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_regularity_and_witness_audit.pdf}
+\caption{Finite witness and regularity verification data. (a)--(b) Degree regularity ($d^+ = d^- = 6$) and cyclic-triangle layer counts (228 cyclic, 0 transitive) of the 38-vertex witness of~\cite{OrdenSmall2026}. (c) Exhaustive enumeration and SAT/DRUP verification counts for Lemma~\ref{lem:14}.}
+\label{fig:audit}
+\end{figure}
+
+Several concrete questions remain open: determining the exact values within $30 \le k(6, 3) \le 32$ and $39 \le k(7, 3) \le 44$; testing whether every 30-vertex graph in $\calF_6$ has at least $133$ arcs (which would immediately push $k(7, 3)$ down to $43$); and sharpening explicit constants for $k(a, b)$ at $b \ge 4$.
+
+\appendix
+
+\section{Exhaustive enumeration and SAT/DRUP verification of Lemma~\ref{lem:14}}\label{app:finite}
+
+We record the self-contained verification of Lemma~\ref{lem:14} implemented in \texttt{verify\_regularity.py}, \texttt{audit.py}, and \texttt{independent\_audit.py}.
+
+\subsection*{Step 1: Uniqueness of the 8-vertex base $B_8$}
+Any $D \in \calF_3$ on $8$ vertices has all vertex types $(2, 2)$ by Lemma~\ref{lem:local}. Fix a root vertex $0$ with $N^+(0) = \{1, 2\}$, $N^-(0) = \{3, 4\}$, and cyclic triangle $I(0) = \{5, 6, 7\}$ ($5 \to 6 \to 7 \to 5$). Each vertex in $I(0)$ needs one out-neighbor and one in-neighbor among distinct vertices of $\{1, 2, 3, 4\}$ ($12$ choices per vertex), and every arc between $N^+(0)$ and $N^-(0)$ points from $N^+(0)$ to $N^-(0)$ (with degree sums forcing $3$ of the $4$ arcs, or all $16$ subsets tested without assuming $3$). Across all $6{,}912$ (and unrestricted $27{,}648$) normalized cases, exactly $12$ graphs survive, and explicit permutations map all $12$ isomorphically to $B_8$ (reproducing~\cite{IRW2021}).
+
+\subsection*{Step 2: Exhaustive elimination of a degree-5 vertex on 14 vertices}
+In a $14$-vertex graph $D \in \calF_4$, every vertex has degree $5$ or $6$. If a vertex $v$ has degree $5$, reverse arcs if needed so $|N^+(v)| = 3$, $|N^-(v)| = 2$, and $I(v) \cong B_8$. Of the $3^8 = 6{,}561$ attachment words in $\{0, 1, 2\}^8$ to $B_8$, exactly $165$ avoid $\TT_3$ and independent $4$-sets. Enumerating nondecreasing triples of words for $N^+(v)$ respecting remaining base capacities and the cut bound $e(N^-(v), B_8) \ge 5$ (so $e(N^+(v), B_8) \le 11$) leaves $88$ valid triples. Extending each triple by valid $N^-(v)$ vertices (requiring at least one arc from $N^+(v)$ and total degree $\ge 5$) yields $296$ single-vertex extensions and $680$ unordered pairs, of which $0$ survive full $14$-vertex verification.
+
+\subsection*{Step 3: SAT encodings and checked DRUP proof}
+In addition to exhaustive enumeration, two SAT encodings check Lemma~\ref{lem:14}: a 6,529-clause free-base encoding (not fixing $I(v) \cong B_8$) verified UNSAT by both CaDiCaL 1.9.5 and Glucose 4, and a direct 182-variable ($x_{uv}$ for ordered pairs), 23,378-clause fixed-base encoding whose 720-step DRUP unsatisfiability trace emitted by Glucose 4 is checked independently by a pure-Python reverse-unit-propagation verifier in \texttt{independent\_audit.py} (also tested on 2,500 random formula pairs). Separate checks in \texttt{audit.py} verify 645,912 cut instances across all 10,077 $\TT_3$-free labeled graphs of order at most $5$, 9,800 partition inequalities, and induction arithmetic through $a = 10{,}000$.
+
+\FloatBarrier
+
+\section*{Acknowledgements and funding}
+
+This paper builds directly on the directed Ramsey framework of P.~Erd\H{o}s and R.~Rado~\cite{ER1967}, J.~A.~Larson and W.~J.~Mitchell~\cite{LM1997}, and F.~Ihringer, D.~Rajendraprasad, and T.~Weinert~\cite{IRW2021}. It also builds on the $a = 6$ upper bound, 14-vertex regularity lemma, open question, and lower-bound witnesses of T.~S.~Orden~\cite{Orden2026,OrdenSmall2026} and~\cite{PriorSearch2026}. While $k(4, 3) = 15$, $k(5, 3) = 23$, $k(6, 3) \le 32$, Lemma~\ref{lem:14}, and all lower-bound witnesses are prior work, the degree-constrained cut bound (Lemma~\ref{lem:strongcut}), the 31-vertex minimum-degree lemma (Lemma~\ref{lem:no8}), $k(7, 3) \le 44$ (Proposition~\ref{prop:44}), and the uniform induction for $a \ge 8$ (Theorem~\ref{thm:main}) are new contributions of this work. Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/directed-ramsey-quadratic-improvement}
+archive the LaTeX source, vector figures, and standalone Python verification scripts (\texttt{explore.py}, \texttt{audit.py}, \texttt{verify\_regularity.py}, and \texttt{independent\_audit.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper builds on the prior work of the human mathematicians cited in the references (including~\cite{IRW2021,Orden2026,OrdenSmall2026}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 9 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.2), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 2.5 and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample search on small and boundary cases (including the $B_8$ sharpness witness for the degree hypothesis in Lemma~\ref{lem:strongcut}), exhaustive enumeration and SAT/DRUP verification scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate shortcuts (such as dropping the internal degree cap in~\eqref{eq:refinedcut} or relying on cyclic-only searches) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal articles~\cite{ER1967,LM1997,IRW2021} and~\cite{Orden2026}), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts using exact integer, set, and Boolean logic across 645912 cases of cut-inequality checks on all 10077 labeled $\TT_3$-free graphs ($1 \le n \le 5$), 27648 base-classification checks ($n = 8$), 6561 attachment words and 680 candidate extensions for Lemma~\ref{lem:14} ($n = 14$), 720 DRUP proof additions, and 10000 induction arithmetic steps ($6 \le a \le 10000$), re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as empirical illustration and finite verification of Lemma~\ref{lem:14} and not as a proof of the universal $a \ge 8$ induction. The LaTeX manuscript, figures, notation table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bloom2026}
+T.~F.~Bloom,
+\emph{Erd\H{o}s Problem 112},
+\url{https://www.erdosproblems.com/112}, 2026.
+
+\bibitem{ER1967}
+P.~Erd\H{o}s and R.~Rado,
+\emph{Partition relations and transitivity domains of binary relations},
+J. London Math. Soc. \textbf{42} (1967), 624--633,
+\href{https://doi.org/10.1112/jlms/s1-42.1.624}{doi:10.1112/jlms/s1-42.1.624}.
+
+\bibitem{LM1997}
+J.~A.~Larson and W.~J.~Mitchell,
+\emph{On a problem of Erd\H{o}s and Rado},
+Ann. Comb. \textbf{1} (1997), 245--252,
+\href{https://doi.org/10.1007/BF02558478}{doi:10.1007/BF02558478}.
+
+\bibitem{IRW2021}
+F.~Ihringer, D.~Rajendraprasad, and T.~Weinert,
+\emph{New bounds on the Ramsey number $r(I_m, L_n)$},
+Discrete Math. \textbf{344} (2021), 112268, arXiv:1707.09556v3.
+
+\bibitem{Orden2026}
+T.~S.~Orden,
+\emph{New bounds on the Erd\H{o}s--Rado number $k(6, 3)$},
+aiXiv:2611.02312, November 2026,
+\url{https://aixiv.online/pdf/2611.02312}.
+
+\bibitem{OrdenSmall2026}
+T.~S.~Orden,
+\emph{Lower bounds for four small Erd\H{o}s--Rado numbers in Lean 4},
+Zenodo, November 2026,
+\href{https://doi.org/10.5281/zenodo.24390891}{doi:10.5281/zenodo.24390891}.
+
+\bibitem{PriorSearch2026}
+\texttt{rsvaultpudgy-create},
+\emph{Erd\H{o}s Problem 112: new lower bounds for $k(n, m)$},
+public computational repository, November 2026,
+\url{https://github.com/rsvaultpudgy-create/erdos-112-lower-bounds}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit \texttt{44fc2652c52c},
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain},
+Zenodo, \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit \texttt{adfee1819ee9},
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
