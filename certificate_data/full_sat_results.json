@@ -1,0 +1,33 @@
+{
+  "glucose4": {
+    "engine": "glucose4",
+    "satisfiable": false,
+    "variables": 182,
+    "clauses": 23322,
+    "solver_seconds": 362.89247475,
+    "stats": {
+      "restarts": 2837,
+      "conflicts": 2909879,
+      "decisions": 3287358,
+      "propagations": 80080922
+    }
+  },
+  "cadical195": {
+    "engine": "cadical195",
+    "satisfiable": false,
+    "variables": 182,
+    "clauses": 23322,
+    "solver_seconds": 152.347490625,
+    "stats": {
+      "restarts": 84502,
+      "conflicts": 2232789,
+      "decisions": 2802443,
+      "propagations": 67913662
+    }
+  },
+  "proof_certificate_claimed_for_these_full_runs": false,
+  "source_logs": [
+    "sat_run.txt",
+    "cadical_probe.txt"
+  ]
+}

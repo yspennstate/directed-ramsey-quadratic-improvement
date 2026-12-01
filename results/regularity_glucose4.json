@@ -1,0 +1,6 @@
+{
+  "solver": "glucose4",
+  "satisfiable": false,
+  "clauses": 6529,
+  "seconds": 112.834333709
+}

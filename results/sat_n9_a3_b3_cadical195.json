@@ -1,0 +1,9 @@
+{
+  "n": 9,
+  "a": 3,
+  "b": 3,
+  "solver": "cadical195",
+  "satisfiable": false,
+  "clauses": 624,
+  "seconds": 0.016881165999999996
+}

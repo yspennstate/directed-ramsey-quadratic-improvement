@@ -1,0 +1,6 @@
+{
+  "solver": "cadical195",
+  "satisfiable": false,
+  "clauses": 6529,
+  "seconds": 42.097522833
+}

@@ -1,0 +1,52 @@
+{
+  "recurrence_formula_checks": 441,
+  "contradictions": {
+    "k43_upper": {
+      "capacity": 48,
+      "required": 52
+    },
+    "k53_upper": {
+      "capacity": 112,
+      "required": 124
+    },
+    "regular22": {
+      "capacity": 112,
+      "required": 115
+    },
+    "degree8_type53": {
+      "capacity": 44,
+      "required": 48
+    },
+    "degree8_type44": {
+      "capacity": 44,
+      "required": 48
+    },
+    "k73_delta11": {
+      "capacity": 352,
+      "required": 378
+    },
+    "k73_delta12": {
+      "capacity": 372,
+      "required": 380
+    },
+    "edge21_type42": {
+      "capacity": 73,
+      "required": 74
+    },
+    "edge21_type33": {
+      "capacity": 73,
+      "required": 74
+    },
+    "k63_delta10": {
+      "capacity": 210,
+      "required": 212
+    },
+    "k63_delta9": {
+      "capacity": 198,
+      "required": 229
+    }
+  },
+  "uniform_bound_induction_checks": 9993,
+  "passed": true,
+  "seconds": 0.010122999985469505
+}

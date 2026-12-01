@@ -47,7 +47,7 @@
     "prior_508_bound_crossing_offset_above_2pow508": 353,
     "crossing_certified_by_rational_log_intervals": true
   },
-  "elapsed_seconds": 0.18533710000338033,
-  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "elapsed_seconds": 0.09739979100000001,
+  "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
   "PASS": true
 }

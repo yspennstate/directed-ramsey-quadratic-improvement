@@ -1,0 +1,27 @@
+{
+  "finite_certificate": {
+    "classification_cases": 27648,
+    "normalized_models": 12,
+    "all_isomorphic_to_B8": true,
+    "variables": 182,
+    "clauses": 23378,
+    "satisfiable": false,
+    "stats": {
+      "restarts": 1,
+      "conflicts": 720,
+      "decisions": 955,
+      "propagations": 14799
+    },
+    "solver_seconds": 0.294300667,
+    "certificate": {
+      "verified_rup_additions": 720,
+      "ignored_deletions": 21710,
+      "empty_clause": true
+    },
+    "certificate_seconds": 2.335891792,
+    "proof_sha256": "adecc3c2bc4e12e4e594d186c508efea91d9700301f71bb3dd7ca69e8eb3e8d0"
+  },
+  "elapsed_seconds": 2.8972448330000002,
+  "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+  "PASS": true
+}

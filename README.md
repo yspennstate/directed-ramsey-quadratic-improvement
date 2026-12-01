@@ -12,6 +12,8 @@ We prove the uniform quadratic upper bound $k(a, 3) \le a^2 - a + 2$ for every i
 - `main.tex`, `main.pdf` — manuscript source and compiled PDF
 - `figures/` — three vector PDF figures
 - `verify_regularity.py`, `explore.py`, `audit.py`, `independent_audit.py` — standalone verification scripts
+- `results/` — saved outputs of the verification scripts
+- `certificate_data/` — the fixed-base SAT encoding (`regularity14_fixedbase.cnf`), its DRUP certificate (`regularity14_fixedbase.drup`) and the independent replay records written by `independent_audit.py`
 - `LICENSE`, `SHA256SUMS`
 
 ## Reproducing checks
@@ -21,5 +23,6 @@ python verify_regularity.py --enumerate
 python audit.py cuts
 python audit.py arithmetic
 python audit.py witnesses
+python independent_audit.py
 pdflatex main.tex && pdflatex main.tex
 ```

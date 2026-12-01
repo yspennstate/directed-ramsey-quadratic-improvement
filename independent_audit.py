@@ -533,7 +533,7 @@ def main():
         print('PASS '+name+' '+json.dumps(value,sort_keys=True)+' seconds='+str(round(time.monotonic()-t,4)),flush=True)
     report['elapsed_seconds']=time.monotonic()-start;report['python']=sys.version;report['PASS']=True
     suffix='_'+args.only if args.only else '_certified_replay' if args.skip_full_sat else ''
-    (DATA/('hostile_results'+suffix+'.json')).write_text(json.dumps(report,indent=2)+'\n')
+    (DATA/('recheck_results'+suffix+'.json')).write_text(json.dumps(report,indent=2)+'\n')
     print('ALL_REQUESTED_CHECKS_PASS',flush=True)
 
 if __name__=='__main__':main()

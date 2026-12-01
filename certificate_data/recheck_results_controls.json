@@ -1,0 +1,9 @@
+{
+  "checker_controls": {
+    "random_formula_candidate_comparisons": 2500,
+    "negative_controls": true
+  },
+  "elapsed_seconds": 0.04422054199999999,
+  "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+  "PASS": true
+}

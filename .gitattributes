@@ -1,0 +1,3 @@
+*.cnf -text
+*.drup -text
+*.pdf binary

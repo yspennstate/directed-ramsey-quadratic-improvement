@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducible searches for directed-ramsey. No remote data or floating point decisions.
+"""Reproducible searches for the directed Ramsey numbers k(a,b). No remote data or floating point decisions.
 
 The cyclic search is exhaustive within its stated order and degree range.
 SAT results are cross-checks, not substitutes for the paper's hand proofs.

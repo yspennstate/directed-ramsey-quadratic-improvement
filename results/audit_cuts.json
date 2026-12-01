@@ -1,0 +1,7 @@
+{
+  "tt3_free_labelled_graphs": 10077,
+  "cut_instances": 645912,
+  "scalar_partition_cases": 9800,
+  "passed": true,
+  "seconds": 0.8424102910212241
+}

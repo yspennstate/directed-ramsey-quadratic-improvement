@@ -1,0 +1,185 @@
+{
+  "checker_controls": {
+    "random_formula_candidate_comparisons": 2500,
+    "negative_controls": true
+  },
+  "encoding_semantics": {
+    "cnf_graph_parameter_comparisons": 119618,
+    "simple_digraph_reductions": 4165
+  },
+  "finite_certificate": {
+    "classification_cases": 27648,
+    "normalized_models": 12,
+    "all_isomorphic_to_B8": true,
+    "variables": 182,
+    "clauses": 23378,
+    "satisfiable": false,
+    "stats": {
+      "restarts": 1,
+      "conflicts": 720,
+      "decisions": 955,
+      "propagations": 14799
+    },
+    "solver_seconds": 0.0842664580000001,
+    "certificate": {
+      "verified_rup_additions": 720,
+      "ignored_deletions": 21710,
+      "empty_clause": true
+    },
+    "certificate_seconds": 0.8125119170000001,
+    "proof_sha256": "adecc3c2bc4e12e4e594d186c508efea91d9700301f71bb3dd7ca69e8eb3e8d0"
+  },
+  "witnesses": [
+    {
+      "name": "B8",
+      "n": 8,
+      "arcs": 16,
+      "alpha": 2,
+      "example_maximum_independent_set": [
+        0,
+        3
+      ],
+      "independent_subsets_checked": 56,
+      "ordered_tt_checked": 336
+    },
+    {
+      "name": "Z14",
+      "n": 14,
+      "arcs": 42,
+      "alpha": 3,
+      "example_maximum_independent_set": [
+        0,
+        3,
+        6
+      ],
+      "independent_subsets_checked": 1001,
+      "ordered_tt_checked": 2184
+    },
+    {
+      "name": "Z22",
+      "n": 22,
+      "arcs": 88,
+      "alpha": 4,
+      "example_maximum_independent_set": [
+        0,
+        2,
+        8,
+        11
+      ],
+      "independent_subsets_checked": 26334,
+      "ordered_tt_checked": 9240
+    },
+    {
+      "name": "Orden38",
+      "n": 38,
+      "arcs": 228,
+      "alpha": 6,
+      "example_maximum_independent_set": [
+        0,
+        1,
+        8,
+        9,
+        19,
+        20
+      ],
+      "independent_subsets_checked": 12620256,
+      "ordered_tt_checked": 50616
+    }
+  ],
+  "exhaustive_cuts": {
+    "tt3_free_graphs": 10077,
+    "cut_instances": 2075088,
+    "refined_equalities": 0
+  },
+  "random_extremal_cuts": {
+    "seed": 112472,
+    "graphs": 240,
+    "families": {
+      "B8": 1,
+      "Z14": 1,
+      "Z22": 1,
+      "Orden38": 1,
+      "disjoint_cyclic_triangles": 6,
+      "cyclic_tripartite": 5,
+      "B8_blowup": 3,
+      "perturbed_witness": 150,
+      "random_maximal_TT3free": 72
+    },
+    "max_order": 38,
+    "cut_instances": 19019,
+    "refined_equalities": 10,
+    "missing_degree_hypothesis_control": {
+      "cut": 4,
+      "false_bound": 6,
+      "internal_Delta": 4
+    }
+  },
+  "arithmetic": {
+    "contradictions": {
+      "F4_order15": {
+        "available": 48,
+        "required": 52
+      },
+      "F5_order22_degree7": {
+        "available": 112,
+        "required": 115
+      },
+      "F5_order23": {
+        "available": 112,
+        "required": 124
+      },
+      "F5_order21_type42_edges": {
+        "available": 73,
+        "required": 74
+      },
+      "F5_order21_type33_edges": {
+        "available": 73,
+        "required": 74
+      },
+      "F6_order32_degree10": {
+        "available": 210,
+        "required": 212
+      },
+      "F6_order32_all_degree9": {
+        "available": 198,
+        "required": 229
+      },
+      "F6_order31_type53": {
+        "available": 44,
+        "required": 48
+      },
+      "F6_order31_type44": {
+        "available": 44,
+        "required": 48
+      },
+      "F7_order44": {
+        "available": 372,
+        "required": 380
+      }
+    },
+    "induction_parameters_checked": 99993,
+    "all_parameter_proof": "p(8)=15; p(a+1)-p(a)=2a-6>0 for a>=8",
+    "prior_508_bound_crossing_offset_above_2pow508": 353,
+    "crossing_certified_by_rational_log_intervals": true
+  },
+  "saved_source_data": {
+    "manifest_entries": 52,
+    "hash_mismatches": [],
+    "saved_witnesses_verified": [
+      "C3",
+      "B8",
+      "C13",
+      "Z22",
+      "C28_prior",
+      "C36_replica",
+      "Z14_IRW",
+      "Orden29_prior",
+      "Orden38_prior"
+    ],
+    "saved_B8_isomorphisms_verified": 12,
+    "text_files_read": 59
+  },
+  "elapsed_seconds": 19.465757500000002,
+  "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+  "PASS": true
+}

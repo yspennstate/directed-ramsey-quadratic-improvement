@@ -1,0 +1,10 @@
+{
+  "certificate_replay": {
+    "verified_rup_additions": 720,
+    "ignored_deletions": 21710,
+    "empty_clause": true
+  },
+  "elapsed_seconds": 1.159923375,
+  "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+  "PASS": true
+}
