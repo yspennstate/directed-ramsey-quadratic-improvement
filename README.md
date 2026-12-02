@@ -1,6 +1,6 @@
 # A uniform quadratic improvement for directed Ramsey numbers
 
-**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics, The Hebrew University of Jerusalem)
+**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
 We prove the uniform quadratic upper bound $k(a, 3) \le a^2 - a + 2$ for every integer $a \ge 6$ (answering Remark 14 of Orden, 2026), yielding $39 \le k(7, 3) \le 44$, $k(8, 3) \le 58$, and $k(9, 3) \le 74$:
