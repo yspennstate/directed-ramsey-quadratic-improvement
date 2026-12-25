@@ -1,5 +1,7 @@
 # A uniform quadratic improvement for directed Ramsey numbers
 
+Zenodo: [doi:10.5281/zenodo.24726087](https://doi.org/10.5281/zenodo.24726087) (all versions).
+
 **Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
