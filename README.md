@@ -11,7 +11,7 @@ We prove the uniform quadratic upper bound $k(a, 3) \le a^2 - a + 2$ for every i
 - **Finite regularity reproduction:** Independent exhaustive enumeration and SAT/DRUP verification of Orden's 14-vertex regularity lemma.
 
 ## Contents
-- `main.tex`, `main.pdf` — manuscript source and compiled PDF
+- `main.tex`, [`main.pdf`](main.pdf) — manuscript source and compiled PDF
 - `figures/` — three vector PDF figures
 - `verify_regularity.py`, `explore.py`, `audit.py`, `independent_audit.py` — standalone verification scripts
 - `results/` — saved outputs of the verification scripts
